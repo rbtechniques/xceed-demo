@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=390, initial-scale=1.0" />
+<title>Mobile App Redesign Screens</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #1e293b;
+    display: flex;
+    gap: 32px;
+    padding: 24px;
+  }
+
+  .phone-screen {
+    width: 390px;
+    height: 844px;
+    background: #F4F6FB;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: #0F172A;
+    flex-shrink: 0;
+  }
+
+  /* iOS Status Bar */
+  .status-bar {
+    height: 54px;
+    padding: 14px 26px 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: #0F172A;
+    background: #FFFFFF;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 20;
+  }
+  .status-bar.bg-surface {
+    background: #F4F6FB;
+  }
+  .dynamic-island {
+    width: 112px;
+    height: 30px;
+    background: #0B0F19;
+    border-radius: 20px;
+    position: absolute;
+    left: 50%;
+    top: 11px;
+    transform: translateX(-50%);
+  }
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .battery {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .battery-body {
+    width: 24px;
+    height: 12px;
+    border: 1.5px solid #0F172A;
+    border-radius: 3.5px;
+    padding: 1.5px;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  .battery-body::after {
+    content: "";
+    position: absolute;
+    right: -3.5px;
+    width: 2px;
+    height: 5px;
+    background: #0F172A;
+    border-radius: 0 1px 1px 0;
+  }
+  .battery-fill {
+    height: 100%;
+    background: #0F172A;
+    border-radius: 1.5px;
+  }
+
+  /* Home Indicator */
+  .home-indicator-wrap {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: inherit;
+  }
+  .home-indicator {
+    width: 134px;
+    height: 5px;
+    background: #0F172A;
+    opacity: 0.85;
+    border-radius: 99px;
+  }
+
+  /* =========================================================
+     SCREEN 1: CLASSES HOME
+  ========================================================= */
+  .app-top-header {
+    padding: 4px 18px 10px;
+    background: #F4F6FB;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .page-title {
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+    color: #0F172A;
+    line-height: 1.15;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 99px;
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  }
+  .avatar-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 99px;
+    background: linear-gradient(135deg, #1664D8, #4F46E5);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(22, 100, 216, 0.25);
+  }
+
+  .scroll-content {
+    flex: 1;
+    padding: 2px 16px 86px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    overflow: hidden;
+  }
+
+  /* Up Next Hero Strip */
+  .up-next-card {
+    background: linear-gradient(135deg, #EFF5FF 0%, #E7EEFF 100%);
+    border: 1px solid #C7DAFF;
+    border-radius: 16px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .up-next-left {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .up-next-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #1664D8;
+    text-transform: uppercase;
+  }
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: #1664D8;
+  }
+  .up-next-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A;
+    letter-spacing: -0.2px;
+  }
+  .up-next-sub {
+    font-size: 12px;
+    color: #475569;
+    font-weight: 500;
+  }
+  .up-next-cta {
+    background: #1664D8;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 12px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(22,100,216,0.22);
+  }
+
+  /* Compact Status Pills (Replaces 2x2 zero boxes) */
+  .status-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .status-pill-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(15,23,42,0.07);
+    border-radius: 12px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+  }
+  .status-pill-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+  }
+  .status-pill-count {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .count-ok {
+    background: #ECFDF5;
+    color: #047857;
+  }
+  .count-purple {
+    background: #F3E8FF;
+    color: #6D28D9;
+  }
+
+  /* Segmented Control */
+  .segmented-tabs {
+    background: #E7ECF4;
+    padding: 3px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    gap: 2px;
+  }
+  .seg-tab {
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+    padding: 7px 6px;
+    border-radius: 9px;
+  }
+  .seg-tab.active {
+    background: #FFFFFF;
+    color: #0F172A;
+    font-weight: 700;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.08);
+  }
+
+  /* Class Card */
+  .class-card {
+    background: #FFFFFF;
+    border-radius: 18px;
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  }
+  .class-banner {
+    padding: 12px 14px;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .banner-student {
+    background: linear-gradient(135deg, #1565D8 0%, #257AF4 100%);
+  }
+  .banner-teaching {
+    background: linear-gradient(135deg, #1E3A5F 0%, #2B4C7E 100%);
+  }
+  .class-name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+  .class-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,0.88);
+    margin-top: 3px;
+    font-weight: 500;
+  }
+  .role-badge {
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .role-student {
+    background: rgba(255,255,255,0.22);
+    color: #FFFFFF;
+  }
+  .role-teaching {
+    background: #FDE68A;
+    color: #78350F;
+  }
+
+  .class-body {
+    padding: 11px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .instructor-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #334155;
+    font-weight: 500;
+  }
+  .inline-stats {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #64748B;
+  }
+  .stat-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .code-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #F1F5F9;
+    color: #334155;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .schedule-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .period-chip {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: #F1F5F9;
+    color: #475569;
+  }
+  .period-chip.today {
+    background: #DBEAFE;
+    color: #1D4ED8;
+  }
+
+  .card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #F1F5F9;
+  }
+  .card-btn {
+    height: 36px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .card-btn-tuffy {
+    background: #F4F1FF;
+    color: #5B46C6;
+    border: 1px solid #E4DCFF;
+  }
+  .card-btn-secondary {
+    background: #F8FAFC;
+    color: #334155;
+    border: 1px solid #E2E8F0;
+  }
+
+  /* Mini Tuffy Orb */
+  .tuffy-orb-mini {
+    width: 18px;
+    height: 18px;
+    border-radius: 99px;
+    background: radial-gradient(circle at 35% 30%, #60C4FF 0%, #1677E8 75%, #0D4FA6 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .tuffy-eyes-mini {
+    display: flex;
+    gap: 3px;
+    margin-top: 1px;
+  }
+  .tuffy-eye-mini {
+    width: 3.5px;
+    height: 2px;
+    border-top: 1.7px solid #0B2545;
+    border-radius: 99px 99px 0 0;
+  }
+
+  /* Floating Join FAB */
+  .fab-join {
+    position: absolute;
+    right: 16px;
+    bottom: 94px;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 99px;
+    background: #0F172A;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+    z-index: 15;
+  }
+
+  /* Bottom Tab Bar */
+  .bottom-tabs {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+  }
+  .tab-items {
+    height: 58px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 4px 8px 0;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #64748B;
+  }
+  .tab-item.active {
+    color: #1664D8;
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     SCREEN 2 & 3: LEARN WITH TUFFY
+  ========================================================= */
+  .tuffy-screen {
+    background: #FAFBFD;
+  }
+  .tuffy-header {
+    height: 58px;
+    padding: 0 12px;
+    background: #FFFFFF;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .tuffy-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .back-btn {
+    width: 34px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #334155;
+  }
+  .tuffy-avatar-sm {
+    width: 34px;
+    height: 34px;
+    border-radius: 99px;
+    background: radial-gradient(circle at 35% 28%, #63C7FF 0%, #1B80EC 70%, #0D55B5 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(27, 128, 236, 0.25);
+  }
+  .online-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 99px;
+    background: #10B981;
+    border: 2px solid #FFFFFF;
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+  }
+  .tuffy-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .tuffy-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.1;
+  }
+  .class-switcher-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #F1EFFF;
+    color: #5B46C6;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    width: fit-content;
+  }
+  .tuffy-header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .practice-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 5px 9px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #475569;
+  }
+  .practice-pill span.num {
+    color: #6D5BD0;
+  }
+
+  /* Slim progress bar under header */
+  .practice-track {
+    height: 3px;
+    background: #EDE9FE;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .practice-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8B5CF6, #6D5BD0);
+    border-radius: 0 99px 99px 0;
+  }
+
+  /* Screen 2 Hero */
+  .tuffy-start-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 16px 10px;
+    background: radial-gradient(circle at 50% 18%, rgba(139, 92, 246, 0.08) 0%, rgba(250, 251, 253, 0) 58%);
+  }
+  .tuffy-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 12px;
+  }
+  .tuffy-orb-lg-wrap {
+    width: 82px;
+    height: 82px;
+    border-radius: 99px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 28px rgba(109, 91, 208, 0.16), 0 2px 8px rgba(15,23,42,0.06);
+    margin-bottom: 14px;
+  }
+  .tuffy-orb-lg {
+    width: 58px;
+    height: 58px;
+    border-radius: 99px;
+    background: radial-gradient(circle at 35% 28%, #6BD0FF 0%, #1F84EF 68%, #0E56BA 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 -4px 8px rgba(0,0,0,0.16);
+  }
+  .tuffy-eyes-lg {
+    display: flex;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .tuffy-eye-lg {
+    width: 9px;
+    height: 5px;
+    border-top: 2.5px solid #09254A;
+    border-radius: 99px 99px 0 0;
+  }
+  .tuffy-hi {
+    font-size: 14px;
+    font-weight: 700;
+    color: #6D5BD0;
+    margin-bottom: 6px;
+  }
+  .tuffy-headline {
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    line-height: 1.25;
+    color: #0F172A;
+    max-width: 310px;
+  }
+  .tuffy-headline .course-hl {
+    color: #6D5BD0;
+  }
+  .tuffy-sub {
+    margin-top: 8px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #64748B;
+    max-width: 300px;
+  }
+  .practice-badge-inline {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.03);
+  }
+  .mini-bar {
+    display: inline-block;
+    width: 40px;
+    height: 5px;
+    background: #EDE9FE;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .mini-bar-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #6D5BD0;
+    border-radius: 99px;
+  }
+
+  /* Thumb-zone Prompt Grid (2x2) */
+  .thumb-zone-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .starter-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748B;
+    padding-left: 2px;
+  }
+  .prompt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .prompt-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(15,23,42,0.08);
+    border-radius: 15px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .prompt-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pi-purple { background: #F3E8FF; color: #7C3AED; }
+  .pi-blue { background: #E0F2FE; color: #0284C7; }
+  .pi-amber { background: #FEF3C7; color: #D97706; }
+  .pi-green { background: #DCFCE7; color: #16A34A; }
+
+  .prompt-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.2;
+  }
+  .prompt-desc {
+    font-size: 11.5px;
+    color: #64748B;
+    line-height: 1.3;
+  }
+
+  .privacy-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #64748B;
+    padding: 2px 6px;
+  }
+
+  /* Docked Bottom Composer */
+  .composer-dock {
+    background: #FFFFFF;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    padding: 10px 12px 4px;
+    flex-shrink: 0;
+  }
+  .composer-pill {
+    background: #F4F6FB;
+    border: 1px solid #E2E8F0;
+    border-radius: 24px;
+    padding: 6px 6px 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .composer-action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 99px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    flex-shrink: 0;
+  }
+  .composer-placeholder {
+    flex: 1;
+    font-size: 14px;
+    color: #94A3B8;
+    padding: 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .send-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 99px;
+    background: #6D5BD0;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(109, 91, 208, 0.35);
+  }
+  .send-btn.muted {
+    background: #C4B5FD;
+    box-shadow: none;
+  }
+
+  /* =========================================================
+     SCREEN 3: ACTIVE CONVERSATION
+  ========================================================= */
+  .chat-thread {
+    flex: 1;
+    padding: 14px 14px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: hidden;
+  }
+  .date-divider {
+    align-self: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748B;
+    background: #EEF2F6;
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .msg-user-wrap {
+    align-self: flex-end;
+    max-width: 84%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .attachment-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1px solid #DDD6FE;
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5B21B6;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .msg-user-bubble {
+    background: #6D5BD0;
+    color: #FFFFFF;
+    padding: 11px 14px;
+    border-radius: 18px 18px 4px 18px;
+    font-size: 14px;
+    line-height: 1.42;
+    box-shadow: 0 2px 8px rgba(109, 91, 208, 0.22);
+  }
+
+  .msg-tuffy-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 96%;
+  }
+  .msg-tuffy-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 4px 18px 18px 18px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+    font-size: 13.5px;
+    line-height: 1.46;
+    color: #1E293B;
+  }
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #EEF2FF;
+    color: #4338CA;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+    width: fit-content;
+  }
+  .equation-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-left: 3px solid #6D5BD0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0F172A;
+  }
+  .rule-callout {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    color: #78350F;
+    line-height: 1.4;
+  }
+
+  /* Thumb Follow-up Chips */
+  .followup-strip {
+    padding: 4px 12px 9px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 7px;
+    overflow: hidden;
+  }
+  .followup-chip {
+    background: #FFFFFF;
+    border: 1px solid #DDD6FE;
+    color: #5B46C6;
+    font-size: 12px;
+    font-weight: 650;
+    padding: 7px 11px;
+    border-radius: 99px;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(109,91,208,0.08);
+  }
+  .followup-chip.primary {
+    background: #F4F1FF;
+    border-color: #C4B5FD;
+  }
+</style>
+</head>
+<body>
+
+  <!-- =========================================================
+       SCREEN 1: CLASSES HOME
+  ========================================================= -->
+  <div id="screen-1" class="phone-screen">
+    <div class="status-bar bg-surface">
+      <span>7:56</span>
+      <div class="dynamic-island"></div>
+      <div class="status-icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+          <rect x="0" y="8" width="2.8" height="4" rx="0.8"/>
+          <rect x="4.2" y="5.5" width="2.8" height="6.5" rx="0.8"/>
+          <rect x="8.4" y="3" width="2.8" height="9" rx="0.8"/>
+          <rect x="12.6" y="0.5" width="2.8" height="11.5" rx="0.8"/>
+        </svg>
+        <span>5G+</span>
+        <div class="battery"><div class="battery-body"><div class="battery-fill" style="width:82%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="app-top-header">
+      <div class="page-title">Your classes</div>
+      <div class="header-actions">
+        <div class="icon-btn" title="Help & Getting Started">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="avatar-btn">KJ</div>
+      </div>
+    </div>
+
+    <div class="scroll-content">
+      <!-- What a student needs FIRST: Up Next Today -->
+      <div class="up-next-card">
+        <div class="up-next-left">
+          <div class="up-next-kicker"><span class="pulse-dot"></span> Up next today</div>
+          <div class="up-next-title">Circuit Theory · Period 8</div>
+          <div class="up-next-sub">CT (G1,G2) · Karan Jain</div>
+        </div>
+        <div class="up-next-cta">Open ›</div>
+      </div>
+
+      <!-- Compact status strip replacing 4 giant zero cards -->
+      <div class="status-strip">
+        <div class="status-pill-card">
+          <span class="status-pill-label">Due this week</span>
+          <span class="status-pill-count count-ok">0</span>
+        </div>
+        <div class="status-pill-card">
+          <span class="status-pill-label">To review</span>
+          <span class="status-pill-count count-purple">0</span>
+        </div>
+      </div>
+
+      <!-- Segmented filter -->
+      <div class="segmented-tabs">
+        <div class="seg-tab active">Active (2)</div>
+        <div class="seg-tab">Completed (0)</div>
+        <div class="seg-tab">Archived (0)</div>
+      </div>
+
+      <!-- Card 1: Enrolled Student -->
+      <div class="class-card">
+        <div class="class-banner banner-student">
+          <div>
+            <div class="class-name">Circuit Theory</div>
+            <div class="class-meta">Sem B.Tech-ICE-3 · CT (G1,G2)</div>
+          </div>
+          <span class="role-badge role-student">Student</span>
+        </div>
+        <div class="class-body">
+          <div class="instructor-row">
+            <span>Karan Jain</span>
+            <div class="inline-stats">
+              <span class="stat-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                54
+              </span>
+              <span class="stat-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                0 tasks
+              </span>
+            </div>
+          </div>
+          <div class="schedule-row">
+            <span class="period-chip today">Today · P8</span>
+            <span class="period-chip">Thu · P6</span>
+            <span class="period-chip">Fri · P6</span>
+          </div>
+          <div class="card-actions">
+            <div class="card-btn card-btn-tuffy">
+              <span class="tuffy-orb-mini"><span class="tuffy-eyes-mini"><span class="tuffy-eye-mini"></span><span class="tuffy-eye-mini"></span></span></span>
+              Ask Tuffy
+            </div>
+            <div class="card-btn card-btn-secondary">Materials &amp; Work</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Teaching -->
+      <div class="class-card">
+        <div class="class-banner banner-teaching">
+          <div>
+            <div class="class-name">FE class</div>
+            <div class="class-meta">Sem B.Tech-BT+MCE-SectionA5 · ES Lab(A5a)</div>
+          </div>
+          <span class="role-badge role-teaching">Teaching</span>
+        </div>
+        <div class="class-body">
+          <div class="instructor-row">
+            <span>harimurugan@nitj.ac.in</span>
+            <div class="inline-stats">
+              <span class="stat-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                4
+              </span>
+              <span class="code-chip">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                2smpay6
+              </span>
+            </div>
+          </div>
+          <div class="schedule-row">
+            <span class="period-chip">Wed · Period 1</span>
+            <span class="period-chip">Wed · Period 2</span>
+          </div>
+          <div class="card-actions">
+            <div class="card-btn card-btn-secondary">Submissions (0)</div>
+            <div class="card-btn card-btn-secondary">Materials (4)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thumb-reachable Join Class FAB -->
+    <div class="fab-join">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Join class
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <div class="bottom-tabs">
+      <div class="tab-items">
+        <div class="tab-item active">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Classes</span>
+        </div>
+        <div class="tab-item">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Schedule</span>
+        </div>
+        <div class="tab-item">
+          <span class="tuffy-orb-mini" style="width:21px;height:21px;"><span class="tuffy-eyes-mini"><span class="tuffy-eye-mini"></span><span class="tuffy-eye-mini"></span></span></span>
+          <span>Tuffy AI</span>
+        </div>
+        <div class="tab-item">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Tasks</span>
+        </div>
+      </div>
+      <div class="home-indicator-wrap"><div class="home-indicator"></div></div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       SCREEN 2: LEARN WITH TUFFY (EMPTY / START STATE)
+  ========================================================= -->
+  <div id="screen-2" class="phone-screen tuffy-screen">
+    <div class="status-bar">
+      <span>11:32</span>
+      <div class="dynamic-island"></div>
+      <div class="status-icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+          <rect x="0" y="8" width="2.8" height="4" rx="0.8"/>
+          <rect x="4.2" y="5.5" width="2.8" height="6.5" rx="0.8"/>
+          <rect x="8.4" y="3" width="2.8" height="9" rx="0.8"/>
+          <rect x="12.6" y="0.5" width="2.8" height="11.5" rx="0.8"/>
+        </svg>
+        <svg width="15" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+        <div class="battery"><div class="battery-body"><div class="battery-fill" style="width:90%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Clean Non-Overlapping Header -->
+    <div class="tuffy-header">
+      <div class="tuffy-header-left">
+        <div class="back-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </div>
+        <div class="tuffy-avatar-sm">
+          <div class="tuffy-eyes-mini" style="gap:5px;"><span class="tuffy-eye-mini" style="width:5px;height:2.5px;border-width:2px;"></span><span class="tuffy-eye-mini" style="width:5px;height:2.5px;border-width:2px;"></span></div>
+          <span class="online-dot"></span>
+        </div>
+        <div class="tuffy-title-group">
+          <div class="tuffy-name">Learn with Tuffy</div>
+          <div class="class-switcher-pill">
+            EMMI (G1,G2)
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="tuffy-header-right">
+        <div class="practice-pill"><span class="num">20</span>/20</div>
+        <div class="icon-btn" style="width:34px;height:34px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="practice-track"><div class="practice-fill" style="width: 100%;"></div></div>
+
+    <!-- Body: Hero at top, Thumb prompts anchored above composer -->
+    <div class="tuffy-start-body">
+      <div class="tuffy-hero">
+        <div class="tuffy-orb-lg-wrap">
+          <div class="tuffy-orb-lg">
+            <div class="tuffy-eyes-lg">
+              <span class="tuffy-eye-lg"></span>
+              <span class="tuffy-eye-lg"></span>
+            </div>
+          </div>
+        </div>
+        <div class="tuffy-hi">Hi! I'm Tuffy.</div>
+        <div class="tuffy-headline">What would you like to learn in <span class="course-hl">EMMI (G1,G2)</span>?</div>
+        <div class="tuffy-sub">Ask about a concept, a problem you're stuck on, or snap a photo of your notes.</div>
+        <div class="practice-badge-inline">
+          <span class="mini-bar"><span class="mini-bar-fill"></span></span>
+          20 messages left before practice round
+        </div>
+      </div>
+
+      <!-- Thumb-Zone Starters -->
+      <div class="thumb-zone-bottom">
+        <div class="starter-label">Quick starters</div>
+        <div class="prompt-grid">
+          <div class="prompt-card">
+            <div class="prompt-icon pi-purple">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+            </div>
+            <div class="prompt-title">Explain simply</div>
+            <div class="prompt-desc">Key idea of this week</div>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-icon pi-blue">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <div class="prompt-title">Practice problem</div>
+            <div class="prompt-desc">Guided step-by-step</div>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-icon pi-amber">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="prompt-title">Common mistakes</div>
+            <div class="prompt-desc">Traps in this topic</div>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-icon pi-green">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+            </div>
+            <div class="prompt-title">Quiz me</div>
+            <div class="prompt-desc">3 quick check questions</div>
+          </div>
+        </div>
+
+        <div class="privacy-note">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Teacher-visible · Safety-monitored for class integrity
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Anchored Composer -->
+    <div class="composer-dock">
+      <div class="composer-pill">
+        <div class="composer-action-btn" title="Snap notes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        </div>
+        <div class="composer-action-btn" title="Attach file">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </div>
+        <div class="composer-placeholder">Ask Tuffy about EMMI...</div>
+        <div class="send-btn muted">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </div>
+      </div>
+      <div class="home-indicator-wrap"><div class="home-indicator"></div></div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       SCREEN 3: LEARN WITH TUFFY (ACTIVE FLOW)
+  ========================================================= -->
+  <div id="screen-3" class="phone-screen tuffy-screen">
+    <div class="status-bar">
+      <span>11:34</span>
+      <div class="dynamic-island"></div>
+      <div class="status-icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+          <rect x="0" y="8" width="2.8" height="4" rx="0.8"/>
+          <rect x="4.2" y="5.5" width="2.8" height="6.5" rx="0.8"/>
+          <rect x="8.4" y="3" width="2.8" height="9" rx="0.8"/>
+          <rect x="12.6" y="0.5" width="2.8" height="11.5" rx="0.8"/>
+        </svg>
+        <svg width="15" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+        <div class="battery"><div class="battery-body"><div class="battery-fill" style="width:89%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="tuffy-header">
+      <div class="tuffy-header-left">
+        <div class="back-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </div>
+        <div class="tuffy-avatar-sm">
+          <div class="tuffy-eyes-mini" style="gap:5px;"><span class="tuffy-eye-mini" style="width:5px;height:2.5px;border-width:2px;"></span><span class="tuffy-eye-mini" style="width:5px;height:2.5px;border-width:2px;"></span></div>
+          <span class="online-dot"></span>
+        </div>
+        <div class="tuffy-title-group">
+          <div class="tuffy-name">Learn with Tuffy</div>
+          <div class="class-switcher-pill">
+            EMMI (G1,G2)
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="tuffy-header-right">
+        <div class="practice-pill"><span class="num">18</span>/20</div>
+        <div class="icon-btn" style="width:34px;height:34px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="practice-track"><div class="practice-fill" style="width: 90%;"></div></div>
+
+    <!-- Active Chat Thread -->
+    <div class="chat-thread">
+      <div class="date-divider">Today · Practice Round in 18 msgs</div>
+
+      <div class="msg-user-wrap">
+        <div class="attachment-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Kirchhoff_notes.jpg
+        </div>
+        <div class="msg-user-bubble">
+          I keep flipping the sign in Loop 1 on my notes. Can you walk me through Step 1?
+        </div>
+      </div>
+
+      <div class="msg-tuffy-wrap">
+        <div class="tuffy-avatar-sm" style="width:28px;height:28px;flex-shrink:0;margin-top:2px;">
+          <div class="tuffy-eyes-mini" style="gap:4px;"><span class="tuffy-eye-mini" style="width:4px;height:2px;border-width:1.8px;"></span><span class="tuffy-eye-mini" style="width:4px;height:2px;border-width:1.8px;"></span></div>
+        </div>
+        <div class="msg-tuffy-card">
+          <div class="step-pill">STEP 1 · PICK ONE LOOP DIRECTION</div>
+          <div>
+            Great photo — your resistor values are clear! Follow Loop 1 <strong>clockwise</strong> from the bottom-left corner:
+          </div>
+          <div class="rule-callout">
+            <strong>Sign rule:</strong> Moving <strong>− to +</strong> across a voltage source is a rise (<strong>+V</strong>). Moving with current across a resistor is a drop (<strong>−IR</strong>).
+          </div>
+          <div class="equation-box">
+            +12V − 4·I₁ − 6·(I₁ − I₂) = 0
+          </div>
+          <div>
+            Your note wrote <strong>(I₂ − I₁)</strong> on the shared 6Ω resistor, which flipped the sign. Ready to try writing <strong>Loop 2</strong>?
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thumb-Reachable Follow-up Chips -->
+    <div class="followup-strip">
+      <div class="followup-chip primary">Check my Loop 2</div>
+      <div class="followup-chip">Give me a hint</div>
+      <div class="followup-chip">Why (I₁ − I₂)?</div>
+      <div class="followup-chip">Quiz me</div>
+    </div>
+
+    <!-- Bottom-Anchored Composer -->
+    <div class="composer-dock">
+      <div class="composer-pill">
+        <div class="composer-action-btn" title="Snap notes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        </div>
+        <div class="composer-action-btn" title="Attach file">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </div>
+        <div class="composer-placeholder" style="color:#0F172A;">−12 + 6(I₂ − I₁) + 8·I₂ = 0</div>
+        <div class="send-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </div>
+      </div>
+      <div class="home-indicator-wrap"><div class="home-indicator"></div></div>
+    </div>
+  </div>
+
+</body>
+</html>
